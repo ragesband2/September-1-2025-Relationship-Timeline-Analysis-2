@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            color: #ff6b6b;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background-color: #2d2d2d;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        tr:hover {
+            background-color: #252525;
+        }
+
+        .interactive-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-cell::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            z-index: 1;
+        }
+
+        .interactive-cell:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #ff6b6b; }
+            to { box-shadow: 0 0 20px #ff6b6b, 0 0 30px #ff6b6b; }
+        }
+
+        .hue-shift {
+            filter: hue-rotate(180deg);
+            transition: filter 2s ease;
+        }
+
+        .voice-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .voice-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .content-section {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.2);
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .green-flag { background-color: #4caf50; }
+        .red-flag { background-color: #f44336; }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Timeline & Analysis</h1>
+
+        <div class="table-container">
+            <table id="timelineTable">
+                <thead>
+                    <tr>
+                        <th>Year Range</th>
+                        <th>Duration</th>
+                        <th>Age</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="interactive-cell" data-year="2016-2026">
+                        <td>2016 - 2026</td>
+                        <td>10 years</td>
+                        <td>26 age</td>
+                        <td><span class="status-indicator green-flag"></span>Polygamy Era</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                    <tr class="interactive-cell" data-year="2027-2029">
+                        <td>2027 - 2029</td>
+                        <td>2 years</td>
+                        <td>30 age</td>
+                        <td><span class="status-indicator red-flag"></span>Monogamy Failure</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                    <tr class="interactive-cell" data-year="2025">
+                        <td>2025</td>
+                        <td>-</td>
+                        <td>26 age</td>
+                        <td><span class="status-indicator green-flag"></span>Starting Point</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                    <tr class="interactive-cell" data-year="2026">
+                        <td>2026</td>
+                        <td>-</td>
+                        <td>27 age</td>
+                        <td><span class="status-indicator green-flag"></span>Progress</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                    <tr class="interactive-cell" data-year="2027">
+                        <td>2027</td>
+                        <td>-</td>
+                        <td>28 age</td>
+                        <td><span class="status-indicator red-flag"></span>Transition</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                    <tr class="interactive-cell" data-year="2028">
+                        <td>2028</td>
+                        <td>-</td>
+                        <td>29 age</td>
+                        <td><span class="status-indicator red-flag"></span>Crisis</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                    <tr class="interactive-cell" data-year="2029">
+                        <td>2029</td>
+                        <td>-</td>
+                        <td>30 age</td>
+                        <td><span class="status-indicator red-flag"></span>Failure</td>
+                        <td><button class="voice-button">Speak</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>Relationship Philosophy</h2>
+            <p>100 green flags - 12 red flags = 88 green flags polygamy stay</p>
+            <p>How to become a womanizer at age 30</p>
+            <p>LPU College</p>
+            <p>Why did I use my brain to move on quickly from my ex</p>
+            <p>First you're not</p>
+            <p>Until friendzones so</p>
+            <p>There was a third party</p>
+            <p>So just friends red flag because of jealousy so she looked for others</p>
+            <p>2025 - 2029 conversation only but by February 14 Polygamy era should have 100 partners until 2030</p>
+            <p>So monogamy 10 years = divorce</p>
+            <p>Even bigamy move on = annulment again</p>
+            <p>Polygamy age 30 = everyone invited to the party let's tire our brains it's not beautiful. Love is not in the heart but in the hypothalamus.</p>
+            <p>When they changed their behavior and spread red flags in public because of being played and failed marriage supposedly!!!! It's her fault there's a third party make the one-to-one fool.... I don't fucking care if they don't give a damn and when I find out that my ex married the third party adultery I'm leaving the party.</p>
+            <p>I don't love you monogamy I don't love you ex bigamy when the third parties say I'm the ex's child dad but the real dad is the lover instead of me.. When the egg cell became Dragon Ball ex-cell leave the ex for age 100 = infinity all singles are safe but when they're taken fool we're not!!!!</p>
+            <p>Then after that those tables when clicked have images too please then when clicked texts including pictures with hue saturation 2 seconds ease duration glow change colors repeatedly speak AI voices please!!!!!! No skips please!!!!! Do everything I said here okay!!!!!</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Visual Gallery</h2>
+            <div class="image-gallery">
+                <div class="gallery-item interactive-cell" data-image="relationship1">
+                    <img src="https://picsum.photos/seed/relationship1/300/300.jpg" alt="Relationship Image 1">
+                </div>
+                <div class="gallery-item interactive-cell" data-image="relationship2">
+                    <img src="https://picsum.photos/seed/relationship2/300/300.jpg" alt="Relationship Image 2">
+                </div>
+                <div class="gallery-item interactive-cell" data-image="relationship3">
+                    <img src="https://picsum.photos/seed/relationship3/300/300.jpg" alt="Relationship Image 3">
+                </div>
+                <div class="gallery-item interactive-cell" data-image="relationship4">
+                    <img src="https://picsum.photos/seed/relationship4/300/300.jpg" alt="Relationship Image 4">
+                </div>
+                <div class="gallery-item interactive-cell" data-image="relationship5">
+                    <img src="https://picsum.photos/seed/relationship5/300/300.jpg" alt="Relationship Image 5">
+                </div>
+                <div class="gallery-item interactive-cell" data-image="relationship6">
+                    <img src="https://picsum.photos/seed/relationship6/300/300.jpg" alt="Relationship Image 6">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Function to speak text
+        function speakText(text) {
+            if (synth.speaking) {
+                console.log('Speech already in progress');
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            utterance.onstart = () => {
+                console.log('Speaking started');
+            };
+            
+            utterance.onend = () => {
+                console.log('Speaking finished');
+            };
+
+            synth.speak(utterance);
+        }
+
+        // Add click event listeners to interactive cells
+        document.querySelectorAll('.interactive-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                // Apply visual effects
+                this.classList.add('glow-effect', 'hue-shift');
+                
+                // Remove effects after 2 seconds
+                setTimeout(() => {
+                    this.classList.remove('glow-effect', 'hue-shift');
+                }, 2000);
+
+                // Get text content for speaking
+                const textContent = this.textContent.trim();
+                
+                // Speak the text
+                speakText(textContent);
+            });
+        });
+
+        // Add click event listeners to voice buttons
+        document.querySelectorAll('.voice-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent triggering cell click
+                
+                const row = this.closest('tr');
+                const textContent = row.cells[0].textContent + ' ' + row.cells[1].textContent + ' ' + row.cells[2].textContent;
+                
+                speakText(textContent);
+            });
+        });
+
+        // Add click event listeners to gallery items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Apply visual effects
+                this.classList.add('glow-effect', 'hue-shift');
+                
+                // Remove effects after 2 seconds
+                setTimeout(() => {
+                    this.classList.remove('glow-effect', 'hue-shift');
+                }, 2000);
+
+                // Speak image description
+                const imageAlt = this.querySelector('img').alt;
+                speakText(`Viewing ${imageAlt}`);
+            });
+        });
+
+        // Initial speech for welcome message
+        window.addEventListener('load', () => {
+            speakText('Welcome to the Relationship Timeline Analysis. Click on any cell to hear its contents spoken aloud with visual effects.');
+        });
+    </script>
+</body>
+</html>
